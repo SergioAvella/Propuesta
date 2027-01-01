@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fdf8f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>¿Te quieres casar conmigo? 💍</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --cream: #fdf9f2;
+      --cream-deep: #f7efe1;
+      --parchment: #fffdf8;
+      --gold: #c9a45c;
+      --gold-soft: #e5cf9c;
+      --gold-light: #f4e8cb;
+      --pink: #f6d5de;
+      --pink-soft: #fdf0f4;
+      --pink-strong: #d9879b;
+      --wine: #6e1e2a;
+      --wine-mid: #8a2a38;
+      --wine-dark: #4d121c;
+      --ink: #1b2a4a;
+      --text: #4c3438;
+      --muted: #8a6d72;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(246, 213, 222, 0.65) 0%, rgba(246, 213, 222, 0) 38%),
+        radial-gradient(circle at 88% 22%, rgba(229, 207, 156, 0.45) 0%, rgba(229, 207, 156, 0) 36%),
+        radial-gradient(circle at 50% 92%, rgba(246, 213, 222, 0.55) 0%, rgba(246, 213, 222, 0) 42%),
+        linear-gradient(160deg, #fffdf9 0%, #fdf7ee 50%, #fbeff2 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #bgCanvas,
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    #bgCanvas { z-index: 0; }
+    #fxCanvas { z-index: 999; }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      padding: 28px 16px 48px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .fade-enter {
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .fade-leave {
+      animation: fadeOut 0.45s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-22px) scale(0.98); }
+    }
+
+    .proposal-card {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      background: rgba(255, 252, 247, 0.92);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 28px;
+      padding: clamp(32px, 6vw, 64px) clamp(20px, 5vw, 56px) clamp(30px, 5vw, 48px);
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(110, 30, 42, 0.10),
+        0 6px 18px rgba(201, 164, 92, 0.12),
+        inset 0 0 0 6px rgba(255, 253, 248, 0.9),
+        inset 0 0 0 7px rgba(201, 164, 92, 0.28);
+      animation: cardFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .proposal-eyebrow {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      color: var(--wine-mid);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 15px;
+      margin: 0 auto 22px;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      width: min(90px, 22vw);
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .ornament::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .proposal-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, 5.4vw, 3.3rem);
+      line-height: 1.24;
+      color: var(--wine);
+      margin: 0 0 28px;
+      letter-spacing: -0.01em;
+    }
+
+    .buttons-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px 26px;
+      min-height: 92px;
+      padding: 8px 0 10px;
+    }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, left 0.3s cubic-bezier(0.22, 1, 0.36, 1), top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-yes {
+      position: relative;
+      z-index: 30;
+      background: linear-gradient(135deg, #8a2a38 0%, #6e1e2a 60%, #571520 100%);
+      color: #fffaf2;
+      font-size: 1.3rem;
+      letter-spacing: 0.06em;
+      padding: 17px 52px;
+      border: 1.5px solid rgba(229, 207, 156, 0.85);
+      box-shadow: 0 12px 28px rgba(110, 30, 42, 0.32), 0 0 0 5px rgba(201, 164, 92, 0.14);
+      transform-origin: center;
+      animation: yesPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes yesPulse {
+      0%, 100% { box-shadow: 0 12px 28px rgba(110, 30, 42, 0.32), 0 0 0 0 rgba(201, 164, 92, 0.45); }
+      50% { box-shadow: 0 14px 32px rgba(110, 30, 42, 0.38), 0 0 0 12px rgba(201, 164, 92, 0); }
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(135deg, #9b3342 0%, #7a2230 100%);
+    }
+
+    .btn-no {
+      z-index: 20;
+      background: #fffaf4;
+      color: #8a6d72;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px 38px;
+      border: 1.5px solid #e3c9ce;
+      box-shadow: 0 6px 16px rgba(110, 30, 42, 0.08);
+      transform-origin: top left;
+    }
+
+    .btn-no.is-fleeing {
+      position: fixed;
+      margin: 0;
+    }
+
+    .no-hint {
+      min-height: 24px;
+      margin: 14px 0 0;
+      font-size: 0.88rem;
+      color: var(--wine-mid);
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(60, 14, 22, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .error-modal {
+      width: 100%;
+      max-width: 460px;
+      background: #fffdf9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-soft);
+      box-shadow: 0 28px 70px rgba(50, 8, 16, 0.35);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .error-modal-bar {
+      background: linear-gradient(135deg, #8a2a38, #5c1621);
+      color: #fff7ee;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      line-height: 1;
+      touch-action: manipulation;
+    }
+
+    .error-modal-body {
+      padding: 26px 24px 24px;
+      text-align: center;
+    }
+
+    .error-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .error-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+
+    .error-code {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .btn-modal {
+      background: linear-gradient(135deg, #8a2a38, #6e1e2a);
+      color: #fffaf2;
+      padding: 13px 30px;
+      font-size: 0.96rem;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(110, 30, 42, 0.22);
+    }
+
+    #screen2 {
+      justify-content: flex-start;
+      padding-top: 26px;
+    }
+
+    .celebration-panel {
+      width: 100%;
+      max-width: 860px;
+      background: linear-gradient(145deg, #fffdf9 0%, #fdeef2 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: clamp(24px, 4.5vw, 40px) clamp(18px, 4vw, 36px);
+      text-align: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 18px 46px rgba(110, 30, 42, 0.13);
+      display: none;
+    }
+
+    .celebration-panel.visible {
+      display: block;
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .celebration-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: #fbe4ea;
+      border: 1px solid #efc7d2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .celebration-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 5.4vw, 2.9rem);
+      color: var(--wine);
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .celebration-text {
+      font-size: clamp(0.92rem, 2.4vw, 1.03rem);
+      line-height: 1.65;
+      color: var(--text);
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #8a2a38 0%, #6e1e2a 55%, #4f131d 100%);
+      color: #fffaf0;
+      font-size: clamp(1rem, 2.8vw, 1.14rem);
+      padding: 18px 34px;
+      border: 2px solid var(--gold-soft);
+      box-shadow: 0 14px 32px rgba(110, 30, 42, 0.30), 0 0 0 6px rgba(201, 164, 92, 0.14);
+      max-width: 100%;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .btn-download:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(110, 30, 42, 0.36), 0 0 0 8px rgba(201, 164, 92, 0.2);
+    }
+
+    .btn-download:disabled {
+      opacity: 0.75;
+      cursor: wait;
+    }
+
+    .download-status {
+      margin: 16px auto 0;
+      font-size: 0.88rem;
+      color: var(--wine-mid);
+      font-weight: 600;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .download-fallback {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--gold-soft);
+      display: none;
+    }
+
+    .download-fallback.visible {
+      display: block;
+    }
+
+    .fallback-preview {
+      width: 150px;
+      max-width: 60vw;
+      border: 2px solid var(--gold-soft);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(110, 30, 42, 0.12);
+      margin: 12px auto;
+      display: block;
+      background: #fff;
+    }
+
+    .fallback-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--wine);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: underline;
+      padding: 8px 14px;
+    }
+
+    .fallback-tip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 540px;
+      margin: 10px auto 0;
+    }
+
+    .contract-outer {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #fffdf8 0%, #fdf7eb 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: clamp(8px, 1.8vw, 14px);
+      box-shadow: 0 22px 55px rgba(110, 30, 42, 0.12), 0 4px 14px rgba(201, 164, 92, 0.12);
+      position: relative;
+    }
+
+    .contract-inner {
+      border: 1px solid var(--gold-soft);
+      border-radius: 8px;
+      padding: clamp(22px, 4.5vw, 46px) clamp(16px, 4.5vw, 44px);
+      position: relative;
+      background-color: #fffdf8;
+    }
+
+    .contract-corners {
+      position: absolute;
+      inset: 8px 14px;
+      pointer-events: none;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 15px;
+    }
+
+    .contract-corners span {
+      position: absolute;
+    }
+
+    .contract-corners .tl { top: 0; left: 0; }
+    .contract-corners .tr { top: 0; right: 0; }
+    .contract-corners .bl { bottom: 0; left: 0; }
+    .contract-corners .br { bottom: 0; right: 0; }
+
+    .crest-circle {
+      width: 68px;
+      height: 68px;
+      margin: 6px auto 14px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      background: #fdf6e7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--wine);
+      letter-spacing: 0.03em;
+      box-shadow: inset 0 0 0 4px #fffdf8, inset 0 0 0 5px var(--gold-soft);
+    }
+
+    .contract-kicker {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #a5823f;
+      margin: 0 0 10px;
+    }
+
+    .contract-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 4.6vw, 2.35rem);
+      line-height: 1.25;
+      text-align: center;
+      color: var(--wine);
+      margin: 0 0 14px;
+    }
+
+    .contract-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 22px;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 15px;
+    }
+
+    .contract-divider .line {
+      width: min(110px, 25%);
+      height: 1px;
+      background: var(--gold-soft);
+    }
+
+    .contract-intro {
+      font-size: 0.94rem;
+      line-height: 1.75;
+      text-align: center;
+      color: #5b4347;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .parties-box {
+      background-color: #fdf3f5;
+      border: 1px solid #efd3da;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .party-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 6px 0;
+      font-size: clamp(0.96rem, 2.6vw, 1.1rem);
+      text-align: center;
+    }
+
+    .party-label {
+      font-weight: 600;
+      color: var(--wine);
+      letter-spacing: 0.04em;
+    }
+
+    .party-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #3d2429;
+      font-size: 1.16em;
+    }
+
+    .clauses-heading,
+    .signatures-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+      color: var(--wine);
+      text-align: center;
+      margin: 0 0 18px;
+    }
+
+    .clause-card {
+      background-color: #fffaf1;
+      border-left: 3px solid var(--gold);
+      border-top: 1px solid #f1e5cb;
+      border-right: 1px solid #f1e5cb;
+      border-bottom: 1px solid #f1e5cb;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      max-width: 740px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .clause-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--wine-mid);
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    .clause-body {
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .clause-body em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--wine);
+    }
+
+    .vow-note {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      text-align: center;
+      color: #6b4a51;
+      max-width: 650px;
+      margin: 20px auto 22px;
+    }
+
+    .date-box {
+      text-align: center;
+      margin: 0 auto 26px;
+      padding: 12px 16px;
+      background-color: #fbf5e8;
+      border-top: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--gold-soft);
+      font-size: 0.93rem;
+      color: #5a4146;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .date-box strong {
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .signatures-heading {
+      margin-top: 6px;
+      margin-bottom: 20px;
+    }
+
+    .signatures-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: stretch;
+      gap: 24px 28px;
+    }
+
+    .signature-col {
+      flex: 1 1 260px;
+      max-width: 340px;
+      min-width: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sig-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a5823f;
+      margin-bottom: 4px;
+    }
+
+    .sig-person {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--wine);
+      margin-bottom: 10px;
+    }
+
+    .sig-stage {
+      width: 100%;
+      height: 146px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    .sergio-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.35rem, 5.5vw, 3.2rem);
+      line-height: 1;
+      color: var(--ink);
+      transform: rotate(-6deg) translateY(-4px);
+      white-space: nowrap;
+      text-shadow: 0.4px 0.4px 0 rgba(27, 42, 74, 0.35);
+    }
+
+    .sig-pad-wrap {
+      position: absolute;
+      inset: 0;
+      border: 1.5px dashed #d3af68;
+      border-radius: 12px;
+      background-color: #fffcf6;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    .sig-pad-wrap.signed {
+      border-color: transparent;
+      background-color: transparent;
+    }
+
+    .sig-pad-wrap.shake {
+      animation: shake 0.45s ease;
+      border-color: #c0392b;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    #signatureCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    .sig-pad-wrap.signed #signatureCanvas {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .canvas-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #b79aa0;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .sig-line {
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .sig-status {
+      margin-top: 10px;
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-signed,
+    .badge-pending {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-signed {
+      background-color: #eaf6ee;
+      color: #236b3a;
+      border: 1px solid #bfe3cb;
+    }
+
+    .badge-pending {
+      background-color: #fff4df;
+      color: #9a6b16;
+      border: 1px solid #edd39b;
+    }
+
+    .sig-caption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .sig-controls {
+      width: 100%;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .btn-clear {
+      background: #fffaf2;
+      color: var(--wine-mid);
+      border: 1.5px solid var(--gold-soft);
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-clear:hover {
+      background: #f8ecd4;
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, #8a2a38, #6e1e2a);
+      color: #fffaf2;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1.5px solid var(--gold-soft);
+      box-shadow: 0 8px 20px rgba(110, 30, 42, 0.22);
+      line-height: 1.3;
+    }
+
+    .btn-confirm:hover {
+      background: linear-gradient(135deg, #9b3342, #7b2330);
+    }
+
+    .sig-error {
+      color: #a4262c;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 10px 0 0;
+      min-height: 20px;
+      line-height: 1.45;
+    }
+
+    .contract-footer-note {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ab8b52;
+      margin-top: 26px;
+    }
+
+    #contract.finalized .no-export,
+    #contract.capturing .no-export {
+      display: none !important;
+    }
+
+    #contract.capturing,
+    #contract.capturing * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .signature-col {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .sig-pad-wrap {
+        max-width: 340px;
+      }
+
+      .sig-stage {
+        max-width: 340px;
+      }
+
+      .signatures-row {
+        gap: 28px;
+      }
+
+      .btn-download {
+        width: 100%;
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <section id="screen1" class="screen active">
+    <div class="proposal-card fade-enter" id="proposalCard">
+      <div class="proposal-eyebrow">Para Danna Aselas</div>
+      <div class="ornament">✦ ♥ ✦</div>
+      <h1 class="proposal-title">¿Te quieres casar conmigo y ser la pareja más feliz del mundo?</h1>
+      <div class="buttons-row" id="buttonsRow">
+        <button type="button" class="btn btn-yes" id="yesBtn">Sí ❤️</button>
+        <button type="button" class="btn btn-no" id="noBtn">No</button>
+      </div>
+      <p class="no-hint" id="noHint">Elige con el corazón… o con la lógica 😉</p>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="errorModalOverlay" role="dialog" aria-modal="true" aria-labelledby="errorModalText">
+    <div class="error-modal">
+      <div class="error-modal-bar">
+        <span>Sistema del Amor — Mensaje de error</span>
+        <button type="button" class="modal-close" id="modalCloseX" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="error-modal-body">
+        <div class="error-icon" id="errorIcon">🚫</div>
+        <p class="error-text" id="errorModalText">❌ Error 404: Opción inválida. El sistema no acepta un 'No' como respuesta. Inténtalo de nuevo ❤️</p>
+        <div class="error-code" id="errorCode">Código: AMOR-404 · Opción bloqueada por destino</div>
+        <button type="button" class="btn btn-modal" id="modalOkBtn">Entendido ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="screen2" class="screen">
+    <div class="celebration-panel" id="celebrationPanel">
+      <div class="celebration-badge">Unión oficial · Para siempre</div>
+      <h2 class="celebration-title">¡Oficialmente comprometidos! 💍❤️</h2>
+      <p class="celebration-text">Sergio Avella y Danna Aselas han sellado su promesa con ambas firmas. Que esta aventura los llene de amor, risas y capítulos infinitos juntos.</p>
+      <button type="button" class="btn btn-download" id="downloadBtn">⬇️ Descargar Contrato Firmado</button>
+      <p class="download-status" id="downloadStatus">Tu contrato con ambas firmas está listo para descargar en alta calidad.</p>
+      <div class="download-fallback" id="downloadFallback">
+        <div style="font-size:0.85rem; font-weight:600; color:var(--wine);">Vista previa de tu contrato descargado</div>
+        <img class="fallback-preview" id="fallbackPreview" alt="Contrato firmado por Sergio Avella y Danna Aselas">
+        <a class="fallback-link" id="fallbackLink" download="Contrato_Matrimonio_Sergio_y_Danna.png">Toca aquí si la descarga no inició automáticamente</a>
+        <p class="fallback-tip">En iPhone: si prefieres guardarlo en Fotos, mantén presionada la imagen de arriba y elige «Guardar en Fotos» (o abre el enlace y comparte). En Android o PC se guardará directamente en Descargas.</p>
+      </div>
+    </div>
+
+    <div class="contract-outer" id="contract">
+      <div class="contract-inner">
+        <div class="contract-corners" aria-hidden="true"><span class="tl">✦</span><span class="tr">✦</span><span class="bl">✦</span><span class="br">✦</span></div>
+        <div class="crest-circle">S &amp; D</div>
+        <p class="contract-kicker">República del Amor Eterno</p>
+        <h2 class="contract-title">Acta Oficial de Compromiso y Matrimonio Virtual</h2>
+        <div class="contract-divider"><span class="line"></span><span>♥</span><span class="line"></span></div>
+
+        <p class="contract-intro">En presencia del amor, con plena libertad de corazón y la firme intención de construir una vida juntos, comparecen los siguientes contrayentes, quienes acuerdan celebrar el presente compromiso bajo las cláusulas descritas a continuación:</p>
+
+        <div class="parties-box">
+          <div class="party-row">
+            <span class="party-label">Esposo:</span>
+            <span class="party-name">Sergio Avella</span>
+          </div>
+          <div class="party-row">
+            <span class="party-label">Esposa:</span>
+            <span class="party-name">Danna Aselas</span>
+          </div>
+        </div>
+
+        <h3 class="clauses-heading">Condiciones y Cláusulas del Matrimonio</h3>
+
+        <div class="clause-card">
+          <h4 class="clause-title">Cláusulas del Esposo (Sergio Avella)</h4>
+          <p class="clause-body">Promete dejar el trago y cualquier otro vicio malo para construir y mantener una sana convivencia con el amor de su vida.</p>
+        </div>
+
+        <div class="clause-card">
+          <h4 class="clause-title">Cláusulas de la Esposa (Danna Aselas)</h4>
+          <p class="clause-body">Promete amarlo eternamente y comprometerse a terminar de ver el anime <em>Black Clover</em>, ya que es el anime favorito de su esposo.</p>
+        </div>
+
+        <p class="vow-note">“Y prometen ambas partes cuidarse, reír juntos y elegirse cada día, para ser por siempre la pareja más feliz del mundo.”</p>
+
+        <div class="date-box">
+          Fecha de celebración y firma del acta: <strong id="contractDate">—</strong>
+        </div>
+
+        <h3 class="signatures-heading">Firmas</h3>
+
+        <div class="signatures-row">
+          <div class="signature-col">
+            <div class="sig-role">Esposo</div>
+            <div class="sig-person">Sergio Avella</div>
+            <div class="sig-stage">
+              <div class="sergio-signature">Sergio Avella</div>
+            </div>
+            <div class="sig-line"></div>
+            <div class="sig-status"><span class="badge-signed">Firmado ✓</span></div>
+            <div class="sig-caption">Firma manuscrita del Esposo</div>
+          </div>
+
+          <div class="signature-col">
+            <div class="sig-role">Esposa</div>
+            <div class="sig-person">Danna Aselas</div>
+            <div class="sig-stage">
+              <div class="sig-pad-wrap" id="sigPadWrap">
+                <canvas id="signatureCanvas"></canvas>
+                <div class="canvas-placeholder no-export" id="canvasPlaceholder">Dibuja tu firma aquí con tu dedo o mouse ✍️</div>
+              </div>
+            </div>
+            <div class="sig-line"></div>
+            <div class="sig-status" id="dannaStatus"><span class="badge-pending">Pendiente de firma</span></div>
+            <div class="sig-caption">Firma de la Esposa</div>
+
+            <div class="sig-controls no-export" id="sigControls">
+              <button type="button" class="btn btn-confirm" id="confirmBtn">Confirmar y Firmar Contrato</button>
+              <button type="button" class="btn btn-clear" id="clearBtn">Borrar firma</button>
+            </div>
+            <p class="sig-error no-export" id="sigError" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="contract-footer-note">Documento con validez en el corazón · S &amp; D por siempre</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const winePalette = ['#6e1e2a', '#8a2a38', '#c9a45c', '#e5cf9c', '#f2b8c6', '#d9879b', '#fff4e4'];
+      const softColors = ['#e8a2b4', '#d9879b', '#c9a45c', '#f0bcc8', '#8a2a38'];
+
+      function drawHeartPath(ctx) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0.75);
+        ctx.bezierCurveTo(-1.2, 0.05, -1.05, -0.85, -0.5, -0.85);
+        ctx.bezierCurveTo(-0.2, -0.85, 0, -0.6, 0, -0.45);
+        ctx.bezierCurveTo(0, -0.6, 0.2, -0.85, 0.5, -0.85);
+        ctx.bezierCurveTo(1.05, -0.85, 1.2, 0.05, 0, 0.75);
+        ctx.closePath();
+      }
+
+      const bgCanvas = document.getElementById('bgCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const fxCanvas = document.getElementById('fxCanvas');
+      const fxCtx = fxCanvas.getContext('2d');
+
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let ambientHearts = [];
+      const particles = [];
+
+      function setupCanvas(canvas, ctx) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        canvas.width = Math.round(viewW * dpr);
+        canvas.height = Math.round(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbient() {
+        const count = viewW < 600 ? 15 : 26;
+        ambientHearts = [];
+        for (let i = 0; i < count; i++) {
+          ambientHearts.push({
+            x: Math.random() * viewW,
+            y: Math.random() * viewH,
+            size: 10 + Math.random() * 20,
+            speed: 0.22 + Math.random() * 0.42,
+            sway: 14 + Math.random() * 26,
+            swaySpeed: 0.006 + Math.random() * 0.01,
+            phase: Math.random() * Math.PI * 2,
+            rot: (Math.random() - 0.5) * 0.5,
+            alpha: 0.09 + Math.random() * 0.14,
+            color: softColors[Math.floor(Math.random() * softColors.length)]
+          });
+        }
+      }
+
+      function resizeAll() {
+        setupCanvas(bgCanvas, bgCtx);
+        setupCanvas(fxCanvas, fxCtx);
+        initAmbient();
+      }
+
+      resizeAll();
+
+      let tick = 0;
+      function loop() {
+        tick++;
+        bgCtx.clearRect(0, 0, viewW, viewH);
+        for (const h of ambientHearts) {
+          h.y -= h.speed;
+          h.phase += h.swaySpeed;
+          if (h.y < -40) {
+            h.y = viewH + 40;
+            h.x = Math.random() * viewW;
+          }
+          const hx = h.x + Math.sin(h.phase) * h.sway;
+          bgCtx.save();
+          bgCtx.translate(hx, h.y);
+          bgCtx.rotate(h.rot + Math.sin(h.phase) * 0.15);
+          bgCtx.scale(h.size, h.size);
+          bgCtx.globalAlpha = h.alpha;
+          bgCtx.fillStyle = h.color;
+          drawHeartPath(bgCtx);
+          bgCtx.fill();
+          bgCtx.restore();
+        }
+
+        fxCtx.clearRect(0, 0, viewW, viewH);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.tilt += p.tiltSpeed;
+          p.life -= 1;
+
+          if (p.life <= 0 || p.y > viewH + 80) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          const fade = p.life < 40 ? p.life / 40 : 1;
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.globalAlpha = Math.max(0, fade);
+
+          if (p.type === 'heart') {
+            fxCtx.scale(p.size * Math.cos(p.tilt * 0.4), p.size);
+            fxCtx.fillStyle = p.color;
+            drawHeartPath(fxCtx);
+            fxCtx.fill();
+          } else if (p.type === 'circle') {
+            fxCtx.scale(1, Math.abs(Math.cos(p.tilt)) * 0.85 + 0.15);
+            fxCtx.beginPath();
+            fxCtx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            fxCtx.fillStyle = p.color;
+            fxCtx.fill();
+          } else {
+            fxCtx.scale(1, Math.cos(p.tilt));
+            fxCtx.fillStyle = p.color;
+            fxCtx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.64);
+          }
+          fxCtx.restore();
+        }
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      function spawnBurst(count, originX, originY, spreadAngle) {
+        for (let i = 0; i < count; i++) {
+          const angle = spreadAngle !== undefined
+            ? spreadAngle + (Math.random() - 0.5) * 1.3
+            : Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 10;
+          const typeRand = Math.random();
+          const type = typeRand < 0.28 ? 'heart' : (typeRand < 0.4 ? 'circle' : 'rect');
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 30,
+            y: originY + (Math.random() - 0.5) * 20,
+            vx: Math.cos(angle) * speed * (spreadAngle !== undefined ? 1.4 : 1),
+            vy: Math.sin(angle) * speed - (spreadAngle !== undefined ? 5 : 2),
+            gravity: 0.13 + Math.random() * 0.06,
+            drag: 0.985,
+            size: type === 'heart' ? 7 + Math.random() * 8 : 7 + Math.random() * 7,
+            color: winePalette[Math.floor(Math.random() * winePalette.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            tilt: Math.random() * Math.PI,
+            tiltSpeed: 0.08 + Math.random() * 0.16,
+            type: type,
+            life: 130 + Math.random() * 90
+          });
+        }
+        if (particles.length > 1100) {
+          particles.splice(0, particles.length - 1100);
+        }
+      }
+
+      function celebrateBig() {
+        spawnBurst(160, viewW * 0.5, viewH * 0.38);
+        setTimeout(() => {
+          spawnBurst(110, viewW * 0.08, viewH * 0.65, -Math.PI * 0.3);
+          spawnBurst(110, viewW * 0.92, viewH * 0.65, -Math.PI * 0.7);
+        }, 260);
+        setTimeout(() => {
+          spawnBurst(130, viewW * 0.5, viewH * 0.25);
+        }, 600);
+        setTimeout(() => {
+          spawnBurst(90, viewW * 0.2, viewH * 0.45);
+          spawnBurst(90, viewW * 0.8, viewH * 0.45);
+        }, 1000);
+      }
+
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const noHint = document.getElementById('noHint');
+      const errorModalOverlay = document.getElementById('errorModalOverlay');
+      const errorModalText = document.getElementById('errorModalText');
+      const errorIcon = document.getElementById('errorIcon');
+      const errorCode = document.getElementById('errorCode');
+      const modalOkBtn = document.getElementById('modalOkBtn');
+      const modalCloseX = document.getElementById('modalCloseX');
+
+      const errorMessages = [
+        { icon: '🚫', text: "❌ Error 404: Opción inválida. El sistema no acepta un 'No' como respuesta. Inténtalo de nuevo ❤️", code: 'Código: AMOR-404 · Opción bloqueada por destino' },
+        { icon: '🔒', text: "❌ Error 403: Permiso denegado. Sergio Avella ha bloqueado permanentemente esa opción 💍", code: 'Código: AMOR-403 · Acceso denegado por el corazón' },
+        { icon: '💔', text: "❌ Error 500: El botón 'No' se ha roto de tanto intentarlo. Por favor, presiona el botón grande que dice 'Sí' 😌❤️", code: 'Código: AMOR-500 · Fallo irreparable detectado' },
+        { icon: '☕', text: "❌ Error 418: Este sistema funciona a base de amor y café. Aquí solo se acepta la palabra 'Sí' 💖", code: 'Código: AMOR-418 · Demasiada ternura en el servidor' },
+        { icon: '✨', text: "❌ Error 999: Has agotado todas tus oportunidades de decir que no. El universo entero dice que sí ✨", code: 'Código: AMOR-999 · Destino inevitable' }
+      ];
+
+      const hints = [
+        'Pista: el botón rojo es mucho más fácil de presionar 😉',
+        'El botón "No" se está haciendo pequeñito… como su suerte 😏',
+        'Mientras tanto, el "Sí" crece con cada intento ❤️',
+        'Cada vez más chiquito y más lejos… ¡pero el "Sí" te espera! 💕',
+        'El destino (y Sergio) insisten en que digas que Sí 💍',
+        'Resistencia inútil… ¡el amor siempre gana! 😍'
+      ];
+
+      let noCount = 0;
+      let noScale = 1;
+      let noBaseW = noBtn.offsetWidth || 110;
+      let noBaseH = noBtn.offsetHeight || 52;
+      let yesScale = 1;
+      let lastDodge = 0;
+
+      function inflateRect(r, pad) {
+        return { left: r.left - pad, top: r.top - pad, right: r.right + pad, bottom: r.bottom + pad };
+      }
+
+      function overlap(a, b) {
+        return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+      }
+
+      function keepNoInBounds() {
+        if (!noBtn.classList.contains('is-fleeing')) return;
+        const w = noBaseW * noScale;
+        const h = noBaseH * noScale;
+        let x = parseFloat(noBtn.style.left) || 16;
+        let y = parseFloat(noBtn.style.top) || 16;
+        x = Math.max(12, Math.min(x, window.innerWidth - w - 12));
+        y = Math.max(12, Math.min(y, window.innerHeight - h - 12));
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+      }
+
+      function dodgeNoButton(eventX, eventY) {
+        noScale = Math.max(0.42, 1 - noCount * 0.065);
+        noBtn.style.transform = 'scale(' + noScale + ')';
+
+        const maxYesByWidth = (window.innerWidth - 56) / (yesBtn.offsetWidth || 140);
+        const maxYesScale = Math.max(1.2, Math.min(1.95, maxYesByWidth));
+        yesScale = Math.min(maxYesScale, 1 + noCount * 0.095);
+        yesBtn.style.transform = 'scale(' + yesScale + ')';
+
+        if (!noBtn.classList.contains('is-fleeing')) {
+          const r = noBtn.getBoundingClientRect();
+          noBaseW = r.width;
+          noBaseH = r.height;
+          noBtn.classList.add('is-fleeing');
+          noBtn.style.width = noBaseW + 'px';
+        }
+
+        const w = noBaseW * noScale;
+        const h = noBaseH * noScale;
+        const pad = 14;
+        const maxX = Math.max(pad, window.innerWidth - w - pad);
+        const maxY = Math.max(pad, window.innerHeight - h - pad);
+        const yesRect = inflateRect(yesBtn.getBoundingClientRect(), 24);
+        const cursorBox = (eventX !== undefined)
+          ? { left: eventX - 65, right: eventX + 65, top: eventY - 65, bottom: eventY + 65 }
+          : { left: -1, right: -1, top: -1, bottom: -1 };
+
+        let x = pad, y = pad, tries = 0;
+        do {
+          x = pad + Math.random() * (maxX - pad);
+          y = pad + Math.random() * (maxY - pad);
+          tries++;
+        } while (
+          tries < 40 &&
+          (
+            overlap({ left: x, top: y, right: x + w, bottom: y + h }, yesRect) ||
+            overlap({ left: x, top: y, right: x + w, bottom: y + h }, cursorBox)
+          )
+        );
+
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+        noHint.textContent = hints[Math.min(noCount - 1, hints.length - 1)] || hints[0];
+      }
+
+      function openErrorModal() {
+        const msg = noCount <= errorMessages.length
+          ? errorMessages[noCount - 1]
+          : errorMessages[1 + Math.floor(Math.random() * (errorMessages.length - 1))];
+        errorIcon.textContent = msg.icon;
+        errorModalText.textContent = msg.text;
+        errorCode.textContent = msg.code;
+        errorModalOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeErrorModal() {
+        errorModalOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      noBtn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const now = Date.now();
+        if (now - lastDodge < 320) return;
+        lastDodge = now;
+        noCount++;
+        dodgeNoButton(e.clientX, e.clientY);
+      });
+
+      noBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        noCount++;
+        dodgeNoButton(e.clientX, e.clientY);
+        openErrorModal();
+      });
+
+      modalOkBtn.addEventListener('click', closeErrorModal);
+      modalCloseX.addEventListener('click', closeErrorModal);
+      errorModalOverlay.addEventListener('click', (e) => {
+        if (e.target === errorModalOverlay) closeErrorModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && errorModalOverlay.classList.contains('open')) closeErrorModal();
+      });
+
+      const screen1 = document.getElementById('screen1');
+      const screen2 = document.getElementById('screen2');
+      let accepted = false;
+
+      yesBtn.addEventListener('click', () => {
+        if (accepted) return;
+        accepted = true;
+        closeErrorModal();
+        noBtn.style.display = 'none';
+        const r = yesBtn.getBoundingClientRect();
+        spawnBurst(170, r.left + r.width / 2, r.top + r.height / 2);
+        setTimeout(celebrateBig, 180);
+
+        screen1.classList.add('fade-leave');
+        setTimeout(() => {
+          screen1.classList.remove('active', 'fade-leave');
+          screen2.classList.add('active', 'fade-enter');
+          window.scrollTo(0, 0);
+          requestAnimationFrame(() => {
+            resizeSignatureCanvas(false);
+          });
+        }, 420);
+      });
+
+      const today = new Date();
+      document.getElementById('contractDate').textContent = today.toLocaleDateString('es-ES', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const sigCanvas = document.getElementById('signatureCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      const sigPadWrap = document.getElementById('sigPadWrap');
+      const placeholder = document.getElementById('canvasPlaceholder');
+      const clearBtn = document.getElementById('clearBtn');
+      const confirmBtn = document.getElementById('confirmBtn');
+      const sigControls = document.getElementById('sigControls');
+      const sigError = document.getElementById('sigError');
+      const dannaStatus = document.getElementById('dannaStatus');
+      const contract = document.getElementById('contract');
+      const celebrationPanel = document.getElementById('celebrationPanel');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const downloadStatus = document.getElementById('downloadStatus');
+      const downloadFallback = document.getElementById('downloadFallback');
+      const fallbackPreview = document.getElementById('fallbackPreview');
+      const fallbackLink = document.getElementById('fallbackLink');
+
+      let isDrawing = false;
+      let strokePoints = [];
+      let prevMid = { x: 0, y: 0 };
+      let canvasLocked = false;
+      let lastCssW = 0;
+      let lastCssH = 0;
+
+      function configureStroke() {
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+        sigCtx.strokeStyle = '#1b2a4a';
+        sigCtx.fillStyle = '#1b2a4a';
+        sigCtx.lineWidth = 2.4;
+      }
+
+      function resizeSignatureCanvas(preserve) {
+        const rect = sigCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+        let snapshot = null;
+        if (preserve && sigCanvas.width > 0 && sigCanvas.height > 0) {
+          snapshot = document.createElement('canvas');
+          snapshot.width = sigCanvas.width;
+          snapshot.height = sigCanvas.height;
+          snapshot.getContext('2d').drawImage(sigCanvas, 0, 0);
+        }
+
+        lastCssW = rect.width;
+        lastCssH = rect.height;
+        sigCanvas.width = Math.round(rect.width * dpr);
+        sigCanvas.height = Math.round(rect.height * dpr);
+        sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        configureStroke();
+
+        if (snapshot) {
+          sigCtx.drawImage(snapshot, 0, 0, snapshot.width, snapshot.height, 0, 0, rect.width, rect.height);
+        }
+      }
+
+      function getLocalPoint(clientX, clientY) {
+        const rect = sigCanvas.getBoundingClientRect();
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function beginStroke(clientX, clientY) {
+        if (canvasLocked) return;
+        if (Math.abs(lastCssW - sigCanvas.getBoundingClientRect().width) > 2) {
+          resizeSignatureCanvas(true);
+        }
+        isDrawing = true;
+        sigError.textContent = '';
+        const p = getLocalPoint(clientX, clientY);
+        strokePoints = [p];
+        prevMid = p;
+        sigCtx.beginPath();
+        sigCtx.arc(p.x, p.y, sigCtx.lineWidth / 2, 0, Math.PI * 2);
+        sigCtx.fill();
+        placeholder.style.display = 'none';
+      }
+
+      function moveStroke(clientX, clientY) {
+        if (canvasLocked || !isDrawing) return;
+        const p = getLocalPoint(clientX, clientY);
+        const last = strokePoints[strokePoints.length - 1];
+        if (Math.hypot(p.x - last.x, p.y - last.y) < 1.2) return;
+        strokePoints.push(p);
+
+        const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
+        sigCtx.beginPath();
+        sigCtx.moveTo(prevMid.x, prevMid.y);
+        sigCtx.quadraticCurveTo(last.x, last.y, mid.x, mid.y);
+        sigCtx.stroke();
+        prevMid = mid;
+      }
+
+      function endStroke() {
+        if (!isDrawing) return;
+        if (strokePoints.length >= 2) {
+          const last = strokePoints[strokePoints.length - 1];
+          sigCtx.beginPath();
+          sigCtx.moveTo(prevMid.x, prevMid.y);
+          sigCtx.lineTo(last.x, last.y);
+          sigCtx.stroke();
+        }
+        isDrawing = false;
+        strokePoints = [];
+      }
+
+      sigCanvas.addEventListener('pointerdown', (e) => {
+        if (canvasLocked || e.pointerType === 'touch') return;
+        if (typeof e.button === 'number' && e.button !== 0) return;
+        e.preventDefault();
+        try { sigCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        beginStroke(e.clientX, e.clientY);
+      });
+
+      sigCanvas.addEventListener('pointermove', (e) => {
+        if (canvasLocked || e.pointerType === 'touch' || !isDrawing) return;
+        e.preventDefault();
+        moveStroke(e.clientX, e.clientY);
+      });
+
+      const onPointerEnd = (e) => {
+        if (e.pointerType === 'touch') return;
+        endStroke();
+      };
+      sigCanvas.addEventListener('pointerup', onPointerEnd);
+      sigCanvas.addEventListener('pointercancel', onPointerEnd);
+      sigCanvas.addEventListener('pointerleave', onPointerEnd);
+
+      sigCanvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if (canvasLocked) return;
+        if (e.touches.length !== 1) {
+          endStroke();
+          return;
+        }
+        const t = e.changedTouches[0];
+        beginStroke(t.clientX, t.clientY);
+      }, { passive: false });
+
+      sigCanvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (canvasLocked || !isDrawing) return;
+        if (e.touches.length !== 1) return;
+        const t = e.changedTouches[0];
+        moveStroke(t.clientX, t.clientY);
+      }, { passive: false });
+
+      const onTouchEnd = (e) => {
+        e.preventDefault();
+        endStroke();
+      };
+      sigCanvas.addEventListener('touchend', onTouchEnd, { passive: false });
+      sigCanvas.addEventListener('touchcancel', onTouchEnd, { passive: false });
+      sigCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      function clearCanvas() {
+        sigCtx.save();
+        sigCtx.setTransform(1, 0, 0, 1, 0, 0);
+        sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+        sigCtx.restore();
+        placeholder.style.display = 'flex';
+        sigError.textContent = '';
+      }
+
+      clearBtn.addEventListener('click', () => {
+        if (canvasLocked) return;
+        clearCanvas();
+      });
+
+      function isCanvasBlank() {
+        const data = sigCtx.getImageData(0, 0, sigCanvas.width, sigCanvas.height).data;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] > 10) return false;
+        }
+        return true;
+      }
+
+      confirmBtn.addEventListener('click', () => {
+        if (canvasLocked) return;
+        endStroke();
+        if (isCanvasBlank()) {
+          sigError.textContent = 'Por favor, dibuja tu firma en el recuadro antes de confirmar ❤️';
+          sigPadWrap.classList.remove('shake');
+          void sigPadWrap.offsetWidth;
+          sigPadWrap.classList.add('shake');
+          sigPadWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        canvasLocked = true;
+        isDrawing = false;
+        placeholder.style.display = 'none';
+        sigPadWrap.classList.add('signed');
+        sigControls.style.display = 'none';
+        sigError.textContent = '';
+        sigError.style.display = 'none';
+        dannaStatus.innerHTML = '<span class="badge-signed">Firmado ✓</span>';
+        contract.classList.add('finalized');
+
+        celebrationPanel.classList.add('visible');
+        celebrateBig();
+        setTimeout(() => {
+          celebrationPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      });
+
+      function ensureHtml2Canvas() {
+        if (typeof window.html2canvas === 'function') return Promise.resolve();
+        const urls = [
+          'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+          'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+        ];
+        return urls.reduce((promise, url) => {
+          return promise.catch(() => new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = url;
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('No se pudo cargar html2canvas'));
+            document.head.appendChild(s);
+          }));
+        }, Promise.reject()).then(() => {
+          if (typeof window.html2canvas !== 'function') {
+            throw new Error('html2canvas no disponible');
+          }
+        });
+      }
+
+      function canvasToBlobPromise(canvas) {
+        return new Promise((resolve) => {
+          if (canvas.toBlob) {
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else {
+                const dataUrl = canvas.toDataURL('image/png');
+                resolve(dataURLtoBlob(dataUrl));
+              }
+            }, 'image/png');
+          } else {
+            resolve(dataURLtoBlob(canvas.toDataURL('image/png')));
+          }
+        });
+      }
+
+      function dataURLtoBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mime = parts[0].match(/:(.*?);/)[1];
+        const binary = atob(parts[1]);
+        const array = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) array[i] = binary.charCodeAt(i);
+        return new Blob([array], { type: mime });
+      }
+
+      downloadBtn.addEventListener('click', async () => {
+        downloadBtn.disabled = true;
+        const originalLabel = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = '⏳ Generando tu contrato en alta calidad…';
+        downloadStatus.textContent = 'Un momento, estamos preparando el documento con ambas firmas…';
+
+        try {
+          await ensureHtml2Canvas();
+          if (document.fonts) {
+            try {
+              await Promise.all([
+                document.fonts.load('56px "Great Vibes"', 'Sergio Avella'),
+                document.fonts.load('700 32px "Playfair Display"', 'Acta Oficial'),
+                document.fonts.load('600 16px "Montserrat"', 'Esposo')
+              ]);
+              await document.fonts.ready;
+            } catch (fontErr) {}
+          }
+
+          contract.classList.add('capturing');
+          await new Promise((r) => setTimeout(r, 80));
+
+          const rect = contract.getBoundingClientRect();
+          const scale = Math.min(2.5, 4800 / Math.max(rect.width, rect.height));
+
+          const rendered = await window.html2canvas(contract, {
+            scale: scale,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: '#fffdf8',
+            logging: false,
+            imageTimeout: 15000,
+            ignoreElements: (el) => el.classList && el.classList.contains('no-export')
+          });
+
+          contract.classList.remove('capturing');
+
+          const blob = await canvasToBlobPromise(rendered);
+          const url = URL.createObjectURL(blob);
+          const fileName = 'Contrato_Matrimonio_Sergio_y_Danna.png';
+
+          fallbackPreview.src = url;
+          fallbackLink.href = url;
+          fallbackLink.download = fileName;
+          downloadFallback.classList.add('visible');
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = fileName;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          downloadStatus.textContent = '✅ ¡Contrato generado! Revisa tu carpeta de Descargas. Si no se descargó automáticamente, usa el enlace o la imagen de abajo 💍';
+          setTimeout(() => URL.revokeObjectURL(url), 120000);
+        } catch (err) {
+          contract.classList.remove('capturing');
+          downloadStatus.textContent = '⚠️ No pudimos generar la imagen automáticamente. Verifica tu conexión a internet e inténtalo de nuevo.';
+        } finally {
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = originalLabel;
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        setupCanvas(bgCanvas, bgCtx);
+        setupCanvas(fxCanvas, fxCtx);
+        keepNoInBounds();
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (screen2.classList.contains('active') && !canvasLocked) {
+            resizeSignatureCanvas(true);
+          }
+        }, 150);
+      });
+    })();
+  </script>
+</body>
+</html>
